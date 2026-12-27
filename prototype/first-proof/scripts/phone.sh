@@ -12,4 +12,4 @@ found = [d["hardwareProperties"]["udid"] for d in json.load(open(sys.argv[1]))["
 print(found[0] if len(found) == 1 else "")' "$phone_json")
 rm -f "$phone_json"
 [[ -n $PHONE ]] || { echo "Did not find exactly one paired iPhone 13 Pro."; exit 1; }
-hide() { sed "s/$PHONE/<phone>/g"; }
+hide() { sed -E "s/$PHONE/<phone>/g; s/[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}/<phone>/g"; }
