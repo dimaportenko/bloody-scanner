@@ -1,0 +1,22 @@
+# PROTOTYPE. XcodeGen spec; the project is generated into git-ignored build/.
+name: MeshPrepApp
+options: { bundleIdPrefix: com.dimaportenko, deploymentTarget: { iOS: "26.0" } }
+packages: { MeshPrep: { path: . } }
+targets:
+  MeshPrepApp:
+    type: application
+    platform: iOS
+    sources: [App]
+    configFiles: { Debug: Local.xcconfig, Release: Local.xcconfig }
+    dependencies: [{ package: MeshPrep }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.dimaportenko.bloodyscanner.meshprep
+      CODE_SIGN_STYLE: Automatic
+      SWIFT_VERSION: "5"
+      SWIFT_OBJC_INTEROP_MODE: objcxx
+      TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: build/Info.plist
+      properties: { CFBundleDisplayName: Mesh Prep, GitCommit: $(GIT_COMMIT), UILaunchScreen: {}, UIFileSharingEnabled: true }
+schemes:
+  MeshPrepApp: { build: { targets: { MeshPrepApp: all } }, run: { config: Release } }
