@@ -4,5 +4,7 @@
 <dict>
 	<key>GitCommit</key>
 	<string>$(GIT_COMMIT)</string>
+	<key>UIFileSharingEnabled</key>
+	<true/>
 </dict>
 </plist>
