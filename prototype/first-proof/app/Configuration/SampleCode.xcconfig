@@ -1,0 +1,6 @@
+// PROTOTYPE. Changed from Apple's sample: our own bundle ID, and the signing
+// team comes from the git-ignored Local.xcconfig (see Local.xcconfig.example).
+PROTOTYPE_BUNDLE_ID = com.dimaportenko.bloodyscanner
+#include? "../Local.xcconfig"
+// scripts/build-install.sh passes the real commit; shown on the start screen.
+GIT_COMMIT = unstamped

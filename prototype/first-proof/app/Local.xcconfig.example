@@ -1,0 +1,3 @@
+// Copy to Local.xcconfig (git-ignored) and put your own Apple team ID here.
+// Never commit the copy: this repo is public.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
