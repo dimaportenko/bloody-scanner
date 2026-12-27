@@ -1,4 +1,4 @@
-# PROTOTYPE. XcodeGen spec; the project is generated into git-ignored build/.
+# PROTOTYPE. XcodeGen spec; the project is git-ignored.
 name: MeshPrepApp
 options: { bundleIdPrefix: com.dimaportenko, deploymentTarget: { iOS: "26.0" } }
 packages: { MeshPrep: { path: . } }
@@ -16,7 +16,7 @@ targets:
       SWIFT_OBJC_INTEROP_MODE: objcxx
       TARGETED_DEVICE_FAMILY: "1"
     info:
-      path: build/Info.plist
+      path: App/Info.plist
       properties: { CFBundleDisplayName: Mesh Prep, GitCommit: $(GIT_COMMIT), UILaunchScreen: {}, UIFileSharingEnabled: true }
 schemes:
   MeshPrepApp: { build: { targets: { MeshPrepApp: all } }, run: { config: Release } }

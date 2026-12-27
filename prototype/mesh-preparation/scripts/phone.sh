@@ -16,8 +16,8 @@ print(found[0] if len(found) == 1 else "")' "$list")
 rm -f "$list"
 [[ -n $phone ]] || { echo "Did not find exactly one paired iPhone 13 Pro."; exit 1; }
 hide() { sed -E "s/$phone/<phone>/g; s/[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}/<id>/g"; }
-xcodegen generate -q --project build --project-root .
-timeout -k 5 1200 xcodebuild build -quiet -project build/MeshPrepApp.xcodeproj -scheme MeshPrepApp -configuration Release \
+xcodegen generate -q
+timeout -k 5 1200 xcodebuild build -quiet -project MeshPrepApp.xcodeproj -scheme MeshPrepApp -configuration Release \
   -destination "id=$phone" -derivedDataPath build/ios -allowProvisioningUpdates GIT_COMMIT=$(git rev-parse --short HEAD) > build/xcodebuild.log 2>&1 \
   || { grep -E 'error' build/xcodebuild.log | cut -c1-300 | sort -u | head -20 | hide; exit 1; }
 timeout -k 5 180 xcrun devicectl device install app --device $phone build/ios/Build/Products/Release-iphoneos/MeshPrepApp.app > build/install.log 2>&1 || { hide < build/install.log; exit 1; }
