@@ -26,7 +26,7 @@ func runAll(_ show: (String) -> Void) {
     for (method, spacing) in [(Options.Method.fill, 0.0), (.remesh, 1), (.remesh, 0.7), (.remesh, 0.5), (.remesh, 0.4)] {
         for f in files { jobs.append((f.deletingPathExtension().lastPathComponent, { try load(f) }, method, spacing)) }
     }
-    print("START \(files.count) files, thermal \(ProcessInfo.processInfo.thermalState.rawValue), memory left \(os_proc_available_memory() / 1_000_000) MB"); fflush(stdout)
+    print("START \(files.count) files, low power mode \(ProcessInfo.processInfo.isLowPowerModeEnabled), thermal \(ProcessInfo.processInfo.thermalState.rawValue), memory left \(os_proc_available_memory() / 1_000_000) MB"); fflush(stdout)
     for (name, make, method, spacing) in jobs {
         print("RUN \(name) \(method) \(spacing)"); fflush(stdout)
         do {
